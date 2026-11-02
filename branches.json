@@ -1,0 +1,32 @@
+[
+  {
+    "branch": "01-direct-expression",
+    "title": "直接把话说清楚",
+    "source": "prompts/01-direct-expression.md"
+  },
+  {
+    "branch": "02-scope-and-evidence",
+    "title": "把成果和依据写准确",
+    "source": "prompts/02-scope-and-evidence.md"
+  },
+  {
+    "branch": "03-develop-ideas",
+    "title": "先把 idea 发展清楚",
+    "source": "prompts/03-develop-ideas.md"
+  },
+  {
+    "branch": "04-check-novelty",
+    "title": "认真检查创新性",
+    "source": "prompts/04-check-novelty.md"
+  },
+  {
+    "branch": "05-forward-math",
+    "title": "从未知答案开始讲数学",
+    "source": "prompts/05-forward-math.md"
+  },
+  {
+    "branch": "06-evidence-based-review",
+    "title": "检查真实问题，给出有依据的修改",
+    "source": "prompts/06-evidence-based-review.md"
+  }
+]
