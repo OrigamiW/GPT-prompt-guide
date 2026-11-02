@@ -121,8 +121,7 @@ def render(item: dict, index: int, font_path: Path, latin_path: Path, output: Pa
     card_height = max(390, 125 + max(len(before), len(after))*49 + 38)
     note_y = cards_y + card_height + 30
     note_height = 46 + len(note)*39 if note else 0
-    footer_y = note_y + note_height + 30
-    height = footer_y + 58
+    height = note_y + note_height + 14
     canvas = Image.new('RGB', (WIDTH, height), COLORS['bg'])
     draw = ImageDraw.Draw(canvas)
     draw.rounded_rectangle((MARGIN, 32, MARGIN+186, 64), radius=12, fill='#E0E6ED')
@@ -144,8 +143,6 @@ def render(item: dict, index: int, font_path: Path, latin_path: Path, output: Pa
     if note:
         paint_text(draw, (MARGIN+PAD, note_y+5), '改动要点', font=small_font, fill=COLORS['after'], anchor='lt')
         draw_lines(draw, note, (MARGIN+PAD, note_y+45), small_font, COLORS['muted'], 39)
-    draw.line((MARGIN, footer_y-16, WIDTH-MARGIN, footer_y-16), fill=COLORS['border'], width=2)
-    paint_text(draw, (MARGIN, footer_y+2), '说明性示例 · 用于展示回答方式的差异', font=small_font, fill=COLORS['muted'], anchor='lt')
     output.mkdir(parents=True, exist_ok=True)
     target = output / (item['slug'] + '.png')
     canvas.save(target, optimize=True)
