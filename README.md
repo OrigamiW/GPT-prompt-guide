@@ -1,8 +1,6 @@
-# GPT的prompt指南
+# GPT 自定义指令指南
 
-这里整理了我给 GPT 的自定义指令，主要处理六类问题：表达绕圈、惯例性的防御、过早否定 idea、创新性比较不充分、数学从答案倒推，以及检查时凭空制造问题。
-
-我希望回答把事情讲清楚：问什么就回答什么，结论有依据，步骤有来源。已经完成的工作要准确识别；确实存在的问题要完整指出。
+这套指令覆盖写作、研究讨论、数学讲解和审阅。可以直接使用完整版本，也可以从下方六个主题里选取一类。每个主题都有同一问题的两种回答示例，方便判断哪些规则适合自己的任务。
 
 ## 直接使用
 
@@ -12,7 +10,7 @@
 | 当前对话或具体任务 | [PROMPT.md](PROMPT.md) | 复制完整指令，再发送问题。 |
 | Codex | [AGENTS.md](AGENTS.md) | 合并到个人或项目的 AGENTS.md，开启新会话。 |
 
-Codex 使用普通 Markdown 文件保存这类规则。已经能使用 Codex，就可以直接添加，无需为这套指令额外安装插件。已有 AGENTS.md 时保留其中的项目规则，再合并需要的内容。具体位置与操作见 [Codex 使用说明](docs/codex.md)；ChatGPT 的操作见 [ChatGPT 使用说明](docs/chatgpt.md)。
+如果项目已有 `AGENTS.md`，请保留原有项目规则，合并需要的段落。详细步骤见 [Codex 使用说明](docs/codex.md) 和 [ChatGPT 使用说明](docs/chatgpt.md)。
 
 ## 按问题选择分支
 
@@ -30,7 +28,7 @@ main 保留完整合集。每个分类分支的 PROMPT.md、CHATGPT.md 和 AGENT
 
 ## 加指令前后，回答会怎样变化
 
-下面是同一问题的两种回答写法，用来说明每类指令希望调整什么。两边文字均为编写的示例；图片未记录实际模型测试。完整文字也保留在图片下方，方便复制和阅读。
+每组对照采用同一个问题，左右两段都是为说明写法而编写的示例。展开图片下方的文字版即可复制。
 
 ### 直接把话说清楚
 
@@ -202,16 +200,14 @@ E(X̄)=μ；由独立性，Var(X̄)=nσ²/n²=σ²/n。
 - `assets/comparisons/`：README 使用的 PNG 图片。
 - `scripts/render_comparisons.py`：图片排版脚本。
 
-指令根据日常使用中反复提出的要求整理。公开内容采用通用场景，不包含私人聊天记录。
-
 ## 更新图片
 
-修改 `examples/comparisons.json` 后，安装 Python 的 Pillow，并准备支持中文的字体，运行：
+修改 `examples/comparisons.json` 后，安装 Pillow 并准备支持中文的字体。用以下命令生成对比图。
 
 ```bash
 python scripts/render_comparisons.py --font /path/to/chinese-font.ttf
 ```
 
-具体命令参数以 `python scripts/render_comparisons.py --help` 为准。使用指令文件本身无需运行这个脚本。
+运行 `python scripts/render_comparisons.py --help` 查看排版参数。
 
 配置说明核对于 2026-11-02，官方来源列在各使用说明末尾。
